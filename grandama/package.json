@@ -19,8 +19,10 @@
     "test:show": "playwright test --headed -g \"visits 3 docs pages\"",
     "test:full": "playwright test --headed -g \"start Grandma, check options\" && node scripts/open-full-report.js",
     "build:recorder": "bash ../recorder/build_executable.sh",
+    "build:recorder:win": "powershell -NoProfile -ExecutionPolicy Bypass -File ../recorder/build_executable.ps1",
     "build": "electron-builder",
-    "build:win": "npm run build:recorder && electron-builder --win --publish=never",
+    "build:win": "npm run build:recorder:win && electron-builder --win nsis --publish=never",
+    "build:win:all": "npm run build:recorder:win && electron-builder --win --publish=never",
     "build:mac": "npm run build:recorder && electron-builder --mac --publish=never",
     "build:all": "npm run build:recorder && electron-builder -mw --publish=never"
   },
