@@ -50,7 +50,7 @@ jobs:
         with:
           name: windows-installer
           path: |
-            grandama/dist/Project-Grandma-Setup.exe
+            grandama/dist/*-Setup-*.exe
             grandama/dist/latest*.yml
           if-no-files-found: error
 

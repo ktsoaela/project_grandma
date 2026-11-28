@@ -86,10 +86,10 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "Project Grandma",
-      "artifactName": "Project-Grandma-Setup.${ext}"
+      "artifactName": "Project-Grandma-Setup-${version}.${ext}"
     },
     "portable": {
-      "artifactName": "Project-Grandma.${ext}"
+      "artifactName": "Project-Grandma-${version}.${ext}"
     },
     "mac": {
       "target": [

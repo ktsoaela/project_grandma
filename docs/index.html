@@ -136,16 +136,16 @@
           <div class="downloads">
             <article>
               <b>Windows</b>
-              <span>Windows 10 or later. The file is Project-Grandma-Setup.exe. It records clicks without a separate Python install.</span>
-              <a class="btn" id="dl-win" href="https://github.com/ktsoaela/project_grandma/releases/latest/download/Project-Grandma-Setup.exe">Download for Windows</a>
+              <span>Windows 10 or later. The installer is <span id="dl-win-name">Project-Grandma-Setup.exe</span>. It records clicks without a separate Python install.</span>
+              <a class="btn" id="dl-win" href="https://github.com/ktsoaela/project_grandma/releases/latest">Download for Windows</a>
             </article>
             <article>
               <b>Mac</b>
-              <span>macOS 10.12 or later. The file is Project-Grandma.dmg.</span>
+              <span>macOS 10.12 or later. The file is <span id="dl-mac-name">Project-Grandma.dmg</span>.</span>
               <a class="btn" id="dl-mac" href="https://github.com/ktsoaela/project_grandma/releases/latest">Download for Mac</a>
             </article>
           </div>
-          <p class="fine">The Windows file is on the v1 release. The Mac disk image is built on a Mac.</p>
+          <p class="fine" id="dl-release-note">Downloads follow the latest GitHub release.</p>
         </div>
       </div>
     </section>
@@ -154,5 +154,38 @@
     <span>Project Grandma. A step recorder by Khotso Tsoaela.</span>
     <a href="https://github.com/ktsoaela/project_grandma">View on GitHub</a>
   </footer>
+  <script>
+    (function () {
+      fetch("https://api.github.com/repos/ktsoaela/project_grandma/releases/latest", {
+        headers: { Accept: "application/vnd.github+json" }
+      })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (data) {
+          var assets = data.assets || [];
+          for (var i = 0; i < assets.length; i++) {
+            var name = String(assets[i].name || "").toLowerCase();
+            var url = assets[i].browser_download_url;
+            if (!url) continue;
+            if (name.indexOf("setup") !== -1 && name.endsWith(".exe")) {
+              var win = document.getElementById("dl-win");
+              var winName = document.getElementById("dl-win-name");
+              if (win) win.href = url;
+              if (winName) winName.textContent = assets[i].name;
+            }
+            if (name.endsWith(".dmg")) {
+              var mac = document.getElementById("dl-mac");
+              var macName = document.getElementById("dl-mac-name");
+              if (mac) mac.href = url;
+              if (macName) macName.textContent = assets[i].name;
+            }
+          }
+          if (data.tag_name) {
+            var note = document.getElementById("dl-release-note");
+            if (note) note.textContent = "Latest release: " + data.tag_name + ".";
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
 </body>
 </html>
